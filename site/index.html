@@ -17,8 +17,46 @@
     <section id="problem" class="section"><p class="eyebrow">A SPECIFIC PROBLEM</p><h2>收到判决书，未必知道上诉期从哪天算。</h2><div class="grid three"><article><span class="number">01</span><h3>落款日不是送达日</h3><p>没有送达回证时，系统停在待核验，不把文书落款日期当成事实。</p></article><article><span class="number">02</span><h3>同案可能有两个日期</h3><p>原告和被告分别签收，系统按受送达人展示各自的试算结果。</p></article><article><span class="number">03</span><h3>期限需要律师确认</h3><p>助理整理材料，律师复核适用条件，确认后才进入提醒台账。</p></article></div></section>
     <section id="flow" class="section flow"><div><p class="eyebrow">WORKFLOW</p><h2>从收件到交接，每一步都有依据。</h2></div><ol><li><b>01</b><span><strong>导入材料</strong><small>文字版 PDF、TXT、MD、CSV</small></span></li><li><b>02</b><span><strong>识别归案</strong><small>标题、案号、当事人和案由</small></span></li><li><b>03</b><span><strong>核对日期</strong><small>回证原文、受送达人和签收日</small></span></li><li><b>04</b><span><strong>复核入账</strong><small>双人署名，生成期限交接提醒</small></span></li></ol></section>
     <section class="section demo"><div><p class="eyebrow">DEMO SCENARIO</p><h2>一个日期差异，可能改变八天的工作安排。</h2><p>演示案例中，两份送达回证只相差一天。9 月 16 日签收的第 15 日落在国庆休假，期限顺延到 10 月 8 日。页面同时展示名义末日和调整后日期。</p></div><div class="date-box"><span>2026.09.16</span><b>→</b><strong>2026.10.08</strong><small>次日起算 15 日 · 末日顺延</small></div></section>
-    <section id="download" class="section download"><p class="eyebrow">DOWNLOAD</p><h2>先在本机试用。</h2><p>Windows 版包含本地 FastAPI 服务、SQLite 工作区和虚构演示数据。当前版本适合比赛展示与脱敏材料验证，暂不用于线上存放真实案件。</p><div class="download-box"><div><strong>JustiBot Windows 本地版</strong><small>Windows 10/11 · 首次启动会打开本机浏览器</small></div><a class="button primary" href="https://github.com/softglass06/justibot/releases/latest/download/JustiBot.zip">下载 EXE</a></div><p class="hint">下载地址指向本项目 GitHub Releases，如尚未发布，请查看仓库 README 的本地打包说明。</p></section>
+    <section id="download" class="section download"><p class="eyebrow">DOWNLOAD</p><h2>先在本机试用。</h2><p>Windows 版包含本地 FastAPI 服务、SQLite 工作区和虚构演示数据。当前版本适合比赛展示与脱敏材料验证，暂不用于线上存放真实案件。</p><div class="download-box"><div><strong>JustiBot Windows 本地版</strong><small>Windows 10/11 · 首次启动会打开本机浏览器</small></div><a class="button primary" id="download-exe" href="download/JustiBot.zip.part01" download="JustiBot.zip">下载 EXE</a></div><p class="hint">下载后解压并双击 JustiBot.exe 即可，首次启动会自动打开本机浏览器。</p></section>
   </main>
   <footer><span>案案通 JustiBot</span><span>本地优先 · 证据可回查 · 期限由规则计算</span><span>项目展示页不收集案件文书</span></footer>
+  <script>
+  (function () {
+    var btn = document.getElementById('download-exe');
+    if (!btn || !window.fetch || !window.Blob) return;
+    var parts = ['part01', 'part02', 'part03', 'part04', 'part05'].map(function (p) {
+      return 'download/JustiBot.zip.' + p;
+    });
+    btn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      if (btn.dataset.busy) return;
+      btn.dataset.busy = '1';
+      var label = btn.textContent;
+      try {
+        var chunks = [];
+        for (var i = 0; i < parts.length; i++) {
+          btn.textContent = '正在下载 ' + Math.round(i / parts.length * 100) + '%';
+          var res = await fetch(parts[i]);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          chunks.push(await res.arrayBuffer());
+        }
+        var blob = new Blob(chunks, { type: 'application/zip' });
+        var a = document.createElement('a');
+        var url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = 'JustiBot.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        btn.textContent = label;
+      } catch (err) {
+        btn.textContent = label;
+        alert('下载失败：' + err.message + '，请刷新页面重试。');
+      }
+      delete btn.dataset.busy;
+    });
+  })();
+  </script>
 </body>
 </html>
