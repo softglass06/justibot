@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>案案通 · 民事诉讼收件与期限核验</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <div class="brand"><img src="mark.svg" alt="" width="38" height="38">案案通</div>
+    <nav id="nav" aria-label="工作台"></nav>
+    <div id="tools" class="flex"></div>
+  </div></header>
+  <main class="wrap">
+    <div id="heading" class="heading"></div>
+    <div id="content"><p class="empty">正在读取工作区…</p></div>
+    <footer id="footer"></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div role="status" id="toast" hidden></div>
+  <div id="paper"></div>
+</body>
+</html>

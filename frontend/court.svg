@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 134" fill="none">
+<defs>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient>
+ <mask id="edge"><rect width="340" height="134" fill="url(#fade)"/></mask>
+ <g id="pillar" stroke="#95AFE5" stroke-width=".85">
+ <path d="M0 0h23v4H0zM2 4h19v3H2zM4 7h15l1 62H3zM1 69h21v4H1zM0 73h23v3H0z" fill="#F2F6FE"/>
+ <path d="M6.5 10 6 66m4-56v56m3.5-56v56m3-56 .5 56M3 6h17M2 72h19"/>
+ </g>
+</defs>
+<g mask="url(#edge)">
+ <g stroke="#B3C6EC" stroke-width=".8">
+ <circle cx="233" cy="121" r="110" fill="#E2ECFE"/><circle cx="233" cy="121" r="118" stroke-dasharray="2 4"/>
+ <path d="M0 124h340M1 105h55V88h12V69h13v19h14v-8h7V56h9v24h5v23h24V61h10v51h46V64h50V45h47v67h12V59h6V38h8V28h6v10h7v69h8" fill="#E4EEFF"/>
+ <path d="M4 80h66m-50-6h26m26-31h85m-51-5h26m153-8h45M26 115h314M85 100h43"/>
+ </g>
+ <g stroke="#90ACE5" stroke-width="1.1" stroke-linejoin="round">
+ <path fill="#F5F9FF" d="m109 56 108-41 110 41v5H109z"/>
+ <path d="m109 56 109-35 109 35H109zm18-3 91-28 90 28H127zm3 8h177v12H130z" fill="#E4EFFF"/>
+ <path d="M118 61h200v5H118zM125 71h185v4H125z" fill="#F4F8FF"/>
+ <path d="M135 68h165" stroke-dasharray="2 3"/>
+ <path d="M134 76h164v65H134z" fill="#D9E6FF"/>
+ <use href="#pillar" x="130" y="75"/><use href="#pillar" x="161" y="75"/>
+ <use href="#pillar" x="192" y="75"/><use href="#pillar" x="223" y="75"/>
+ <use href="#pillar" x="254" y="75"/><use href="#pillar" x="285" y="75"/>
+ <path d="M217 31v18m-5 0h10m-17-11 12-4 12 4m-22 0-4 7h8l-4-7zm20 0-4 7h8l-4-7z"/>
+ </g></g></svg>

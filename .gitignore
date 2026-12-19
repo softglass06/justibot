@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+backend/data/
+*.db
+*.sqlite3
+.venv/
+venv/
+.env
+build/
+dist/
+*.spec.bak

@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+pypdf
+httpx
+python-multipart
+
+# 可选：OCR（扫描件/图片）
+# paddleocr
+# paddlepaddle

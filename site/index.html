@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>案案通 JustiBot · 本地诉讼期限核验</title>
+  <meta name="description" content="面向小型律所民事诉讼助理的送达凭证核验与期限交接工作台。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav"><a class="brand" href="#top"><span>⚖</span> 案案通</a><a href="#problem">解决什么</a><a href="#flow">怎么工作</a><a href="#download">下载</a></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">JUSTIBOT · LOCAL FIRST</p><h1>让每一次期限提醒<br><em>都能回到原文证据。</em></h1><p class="lead">面向小型律所民事诉讼助理的本地工作台。判决书、送达回证、受送达人和律师复核，沿着一条可追溯的流程交接。</p><div class="actions"><a class="button primary" href="#download">下载 Windows 版</a><a class="button secondary" href="#flow">查看工作流程</a></div><p class="safe">本地运行 · 虚构演示材料 · 不上传案件文书</p></div>
+      <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>案案通 · 收件核验</span></div><div class="window-body"><div class="mini-title">劳动合同纠纷 <b>多份凭证</b></div><div class="mini-sub">（2026）沪0115民初10241号　上海市浦东新区人民法院</div><div class="cards"><div><strong>被告</strong><small>签收日　2026-09-15</small><b>2026-09-30</b></div><div class="picked"><strong>原告 · 我方</strong><small>签收日　2026-09-16</small><b>2026-10-08</b></div></div><div class="timeline"><span>法定期间</span><div class="line"></div><span class="holiday">+7 天休假顺延</span></div><p class="notice">签收日期相差 1 天，预计届满日相差 8 天。</p></div></div>
+    </section>
+    <section id="problem" class="section"><p class="eyebrow">A SPECIFIC PROBLEM</p><h2>收到判决书，未必知道上诉期从哪天算。</h2><div class="grid three"><article><span class="number">01</span><h3>落款日不是送达日</h3><p>没有送达回证时，系统停在待核验，不把文书落款日期当成事实。</p></article><article><span class="number">02</span><h3>同案可能有两个日期</h3><p>原告和被告分别签收，系统按受送达人展示各自的试算结果。</p></article><article><span class="number">03</span><h3>期限需要律师确认</h3><p>助理整理材料，律师复核适用条件，确认后才进入提醒台账。</p></article></div></section>
+    <section id="flow" class="section flow"><div><p class="eyebrow">WORKFLOW</p><h2>从收件到交接，每一步都有依据。</h2></div><ol><li><b>01</b><span><strong>导入材料</strong><small>文字版 PDF、TXT、MD、CSV</small></span></li><li><b>02</b><span><strong>识别归案</strong><small>标题、案号、当事人和案由</small></span></li><li><b>03</b><span><strong>核对日期</strong><small>回证原文、受送达人和签收日</small></span></li><li><b>04</b><span><strong>复核入账</strong><small>双人署名，生成期限交接提醒</small></span></li></ol></section>
+    <section class="section demo"><div><p class="eyebrow">DEMO SCENARIO</p><h2>一个日期差异，可能改变八天的工作安排。</h2><p>演示案例中，两份送达回证只相差一天。9 月 16 日签收的第 15 日落在国庆休假，期限顺延到 10 月 8 日。页面同时展示名义末日和调整后日期。</p></div><div class="date-box"><span>2026.09.16</span><b>→</b><strong>2026.10.08</strong><small>次日起算 15 日 · 末日顺延</small></div></section>
+    <section id="download" class="section download"><p class="eyebrow">DOWNLOAD</p><h2>先在本机试用。</h2><p>Windows 版包含本地 FastAPI 服务、SQLite 工作区和虚构演示数据。当前版本适合比赛展示与脱敏材料验证，暂不用于线上存放真实案件。</p><div class="download-box"><div><strong>JustiBot Windows 本地版</strong><small>Windows 10/11 · 首次启动会打开本机浏览器</small></div><a class="button primary" href="https://github.com/softglass06/justibot/releases/latest/download/JustiBot.zip">下载 EXE</a></div><p class="hint">下载地址指向本项目 GitHub Releases，如尚未发布，请查看仓库 README 的本地打包说明。</p></section>
+  </main>
+  <footer><span>案案通 JustiBot</span><span>本地优先 · 证据可回查 · 期限由规则计算</span><span>项目展示页不收集案件文书</span></footer>
+</body>
+</html>
